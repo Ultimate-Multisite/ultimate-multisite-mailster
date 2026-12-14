@@ -38,7 +38,7 @@ class Mailster_Test extends Mailster_Base {
 		$this->assertTrue(function_exists('wu_get_version'), 'Main plugin functions should be available');
 
 		// Test that WP_Ultimo class exists
-		$this->assertTrue(class_exists('WP_Ultimo\WP_Ultimo'), 'Main WP_Ultimo class should be loaded');
+		$this->assertTrue(class_exists('WP_Ultimo'), 'Main WP_Ultimo class should be loaded');
 	}
 
 	/**
