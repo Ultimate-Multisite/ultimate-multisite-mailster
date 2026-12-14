@@ -6,9 +6,9 @@
  */
 
 /**
- * Test the main ultimate-multisite-addon-template functionality.
+ * Test the main ultimate-multisite-mailster functionality.
  */
-class() Mailster_Test extends Mailster_Base {
+class Mailster_Test extends Mailster_Base {
 
 	/**
 	 * Test that the addon is loaded properly.
@@ -46,10 +46,10 @@ class() Mailster_Test extends Mailster_Base {
 	 */
 	public function test_addon_constants() {
 		// Test that addon constants are defined
-		$this->assertTrue(defined('MAILSTER_VERSION'), 'Version constant should be defined');
-		$this->assertTrue(defined('MAILSTER_PLUGIN_FILE'), 'Plugin file constant should be defined');
-		$this->assertTrue(defined('MAILSTER_PLUGIN_DIR'), 'Plugin dir constant should be defined');
-		$this->assertTrue(defined('MAILSTER_PLUGIN_URL'), 'Plugin URL constant should be defined');
+		$this->assertTrue(defined('ULTIMATE_MULTISITE_MAILSTER_VERSION'), 'Version constant should be defined');
+		$this->assertTrue(defined('ULTIMATE_MULTISITE_MAILSTER_PLUGIN_FILE'), 'Plugin file constant should be defined');
+		$this->assertTrue(defined('ULTIMATE_MULTISITE_MAILSTER_PLUGIN_DIR'), 'Plugin dir constant should be defined');
+		$this->assertTrue(defined('ULTIMATE_MULTISITE_MAILSTER_PLUGIN_URL'), 'Plugin URL constant should be defined');
 	}
 
 	/**
@@ -60,7 +60,7 @@ class() Mailster_Test extends Mailster_Base {
 		$addon = WP_Ultimo_Mailster::get_instance();
 
 		// If WP Ultimo is loaded, admin notice should not be triggered
-		$this->assertFalse(has_action('admin_notices', [$addon, 'wp_ultimo_missing_notice']), 'Admin notice should not be shown when WP Ultimo is active');
+		$this->assertFalse(has_action('network_admin_notices', [$addon, 'ultimate_multisite_missing_notice']), 'Admin notice should not be shown when Ultimate Multisite is active');
 	}
 
 	/**
@@ -68,7 +68,6 @@ class() Mailster_Test extends Mailster_Base {
 	 */
 	public function test_addon_version() {
 		$addon = WP_Ultimo_Mailster::get_instance();
-		$this->assertEquals('1.0.0', $addon->version, 'Addon version should match expected value');
-		$this->assertEquals('1.0.0', ULTIMATE_MULTISITE_MAILSTER_VERSION, 'Version constant should match expected value');
+		$this->assertEquals(ULTIMATE_MULTISITE_MAILSTER_VERSION, $addon->version, 'Addon version should match the version constant');
 	}
 }

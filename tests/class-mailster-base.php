@@ -8,9 +8,9 @@
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 /**
- * Base test class for ultimate-multisite-addon-template addon tests.
+ * Base test class for ultimate-multisite-mailster addon tests.
  */
-class() Mailster_Base extends TestCase {
+class Mailster_Base extends TestCase {
 
 	/**
 	 * Set up test fixtures before each test.

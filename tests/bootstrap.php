@@ -32,9 +32,11 @@ require_once "{$_tests_dir}/includes/functions.php";
  * Manually load the main plugin first (required dependency).
  */
 function _manually_load_main_plugin() {
-	// Load the main Multisite Ultimate plugin first
-	if ( file_exists(dirname(dirname(__DIR__)) . '/multisite-ultimate/multisite-ultimate.php') ) {
-		require dirname(dirname(__DIR__)) . '/multisite-ultimate/multisite-ultimate.php';
+	// Load the main Ultimate Multisite plugin first.
+	$plugin_file = dirname(dirname(__DIR__)) . '/ultimate-multisite/ultimate-multisite.php';
+
+	if ( file_exists($plugin_file) ) {
+		require $plugin_file;
 	}
 }
 
@@ -42,7 +44,7 @@ function _manually_load_main_plugin() {
  * Manually load the addon being tested.
  */
 function _manually_load_addon() {
-	require dirname(__DIR__) . '/ultimate-multisite-addon-template.php';
+	require dirname(__DIR__) . '/ultimate-multisite-mailster.php';
 }
 
 // Load main plugin first, then addon
