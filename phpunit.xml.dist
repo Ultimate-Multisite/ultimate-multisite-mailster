@@ -11,6 +11,7 @@
 	</php>
 	<testsuites>
 		<testsuite name="ultimate-multisite-addon-template_tests">
+			<directory suffix="-test.php">./tests/</directory>
 			<directory suffix="Test.php">./tests/</directory>
 		</testsuite>
 	</testsuites>
